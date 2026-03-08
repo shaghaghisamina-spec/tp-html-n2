@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TP N2 - Formulaire HTML5 valide W3C avec CSS interne.">
+    <meta name="author" content="Samina Shaghaghi Youshgani">
+    <title>TP N2 - Formulaire HTML5</title>
+    <style>
+      :root {
+        --bg: #f7faf9;
+        --card: #ffffff;
+        --ink: #1f2937;
+        --line: #d1d5db;
+        --brand: #0f766e;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        color: var(--ink);
+        background: linear-gradient(180deg, #ecfeff 0%, var(--bg) 45%);
+      }
+
+      main {
+        max-width: 860px;
+        margin: 24px auto;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 24px;
+      }
+
+      h1 {
+        margin-top: 0;
+      }
+
+      p {
+        margin-top: 0;
+      }
+
+      fieldset {
+        margin: 16px 0;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px;
+      }
+
+      legend {
+        padding: 0 8px;
+        color: var(--brand);
+        font-weight: 700;
+      }
+
+      .grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      input,
+      select,
+      textarea,
+      button {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #9ca3af;
+        font: inherit;
+      }
+
+      input[type="radio"],
+      input[type="checkbox"],
+      input[type="range"],
+      input[type="color"],
+      input[type="file"] {
+        width: auto;
+        padding: 0;
+        border: 0;
+      }
+
+      textarea {
+        min-height: 110px;
+      }
+
+      .inline {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .inline label {
+        margin: 0;
+        font-weight: 500;
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .info {
+        background: #f0fdfa;
+        border: 1px solid #99f6e4;
+        border-radius: 8px;
+        padding: 10px;
+        margin-top: 12px;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      button[type="submit"] {
+        background-color: var(--brand);
+        color: #ffffff;
+        border-color: var(--brand);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 22px;
+      }
+
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 8px;
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>TP N2 - Formulaire HTML5</h1>
+      <p>
+        Page conçue pour la validation W3C HTML/CSS et l'analyse de score demandée.
+      </p>
+
+      <form action="#" method="post">
+        <input type="hidden" name="origine" value="tp-n2">
+        <fieldset>
+          <legend>Identité</legend>
+          <div class="grid">
+            <div>
+              <label for="nom">Nom *</label>
+              <input id="nom" name="nom" type="text" required minlength="2" maxlength="40">
+            </div>
+            <div>
+              <label for="prenom">Prénom *</label>
+              <input id="prenom" name="prenom" type="text" required minlength="2" maxlength="40">
+            </div>
+            <div>
+              <label for="naissance">Date de naissance *</label>
+              <input id="naissance" name="naissance" type="date" required>
+            </div>
+            <div>
+              <label for="email">Email *</label>
+              <input id="email" name="email" type="email" required autocomplete="email">
+            </div>
+            <div>
+              <label for="telephone">Téléphone</label>
+              <input id="telephone" name="telephone" type="tel" autocomplete="tel" pattern="[0-9+ ]{8,16}" title="Utilisez seulement chiffres, espace, +">
+            </div>
+            <div>
+              <label for="site">Site personnel</label>
+              <input id="site" name="site" type="url" placeholder="https://exemple.com">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Compte et préférences</legend>
+          <div class="grid">
+            <div>
+              <label for="identifiant">Identifiant *</label>
+              <input id="identifiant" name="identifiant" type="text" required minlength="4" maxlength="20" pattern="[A-Za-z0-9_]+" title="Lettres, chiffres et _ uniquement">
+            </div>
+            <div>
+              <label for="motdepasse">Mot de passe *</label>
+              <input id="motdepasse" name="motdepasse" type="password" required minlength="8">
+            </div>
+            <div>
+              <label for="niveau">Niveau HTML (0-10)</label>
+              <input id="niveau" name="niveau" type="range" min="0" max="10" value="5">
+            </div>
+            <div>
+              <label for="couleur">Couleur favorite</label>
+              <input id="couleur" name="couleur" type="color" value="#0f766e">
+            </div>
+            <div>
+              <label for="filiere">Filière *</label>
+              <select id="filiere" name="filiere" required>
+                <option value="">Choisir...</option>
+                <option value="math-info">Math-Info</option>
+                <option value="informatique">Informatique</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+            <div>
+              <label for="heure-contact">Heure de contact</label>
+              <input id="heure-contact" name="heure_contact" type="time">
+            </div>
+            <div>
+              <label for="age">Âge</label>
+              <input id="age" name="age" type="number" min="16" max="99" step="1" value="18">
+            </div>
+            <div>
+              <label for="mois-entree">Mois d'entrée</label>
+              <input id="mois-entree" name="mois_entree" type="month">
+            </div>
+            <div>
+              <label for="semaine-projet">Semaine projet</label>
+              <input id="semaine-projet" name="semaine_projet" type="week">
+            </div>
+            <div>
+              <label for="rdv">Rendez-vous</label>
+              <input id="rdv" name="rdv" type="datetime-local">
+            </div>
+          </div>
+
+          <p>Moyen de contact préféré</p>
+          <div class="inline">
+            <label><input type="radio" name="contact" value="email" checked> Email</label>
+            <label><input type="radio" name="contact" value="telephone"> Téléphone</label>
+            <label><input type="radio" name="contact" value="message"> Message</label>
+          </div>
+
+          <p>Technologies déjà vues</p>
+          <div class="inline">
+            <label><input type="checkbox" name="techno" value="html"> HTML</label>
+            <label><input type="checkbox" name="techno" value="css"> CSS</label>
+            <label><input type="checkbox" name="techno" value="js"> JavaScript</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Message</legend>
+          <label for="sujet">Sujet</label>
+          <input id="sujet" name="sujet" type="search" placeholder="Sujet de votre demande">
+
+          <label for="ville">Ville</label>
+          <input id="ville" name="ville" type="text" list="villes" placeholder="Ex: Strasbourg">
+          <datalist id="villes">
+            <option value="Strasbourg"></option>
+            <option value="Colmar"></option>
+            <option value="Mulhouse"></option>
+          </datalist>
+
+          <label for="message">Votre message *</label>
+          <textarea id="message" name="message" required minlength="10"></textarea>
+
+          <label for="fichier">Pièce jointe</label>
+          <input id="fichier" name="fichier" type="file">
+
+          <div class="info">
+            <p>Avancement de votre fiche</p>
+            <progress max="100" value="70">70%</progress>
+            <p>Niveau estimé</p>
+            <meter min="0" max="10" low="3" high="7" optimum="9" value="6">6/10</meter>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Validation</legend>
+          <label><input type="checkbox" name="conditions" required> J'accepte les conditions d'utilisation *</label>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit">Envoyer</button>
+          <button type="reset">Réinitialiser</button>
+          <button type="button">Aperçu</button>
+        </div>
+      </form>
+
+      <table>
+        <caption>Auto-évaluation TP</caption>
+        <thead>
+          <tr>
+            <th scope="col">Élément</th>
+            <th scope="col">Résultat à compléter</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>W3C HTML - Warnings</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>W3C HTML - Errors</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>W3C CSS - Errors</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Score tp2.php</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Clé d'analyse</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </body>
+</html>
